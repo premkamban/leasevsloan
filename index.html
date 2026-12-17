@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Car lease vs loan calculator</title>
+<meta name="claude:search" content="An interactive calculator comparing a company car lease with an outright bank-loan purchase in India, for up to ten cars. You enter the CTC split, payslip, dealer invoice, lease quote, loan terms and fuel type, and it computes tax saved, payslip take-home, running cost, total cost and a detailed verdict, with PDF and CSV download. Deep green header, side-by-side car columns.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--disp:"Barlow Condensed","Arial Narrow",sans-serif;--ink:#fff;--red:#ff5a5a;--sh:0 10px 40px rgb(0 0 0/.45);--bg:#0a1230;--surface:#111c42;--card:#18265a;--line:#24356f;--mute:#a9b6dc;--rose:#e8202a;--dusk:#5d7fd9;--lime:#ffc906;--in:#ffc906;--blue:#ffc906;--green:#ffc906;--on:#fff;--glow:232 32 42;--road:#111c42}
+:root[data-skin=rbulls]{--bg:#0a0e1d;--surface:#131a36;--card:#1b2448;--line:#2a3462;--mute:#b3bce0;--rose:#3d6bff;--dusk:#c9cfdf;--lime:#ff4b55;--in:#ff4b55;--blue:#ff4b55;--green:#ff4b55;--on:#fff;--glow:61 107 255;--road:#131a36}
+:root[data-skin=haas]{--bg:#0c0c0c;--surface:#171717;--card:#222;--line:#333;--mute:#b5b5b5;--rose:#e10600;--dusk:#8a8a8a;--lime:#ffffff;--in:#ffffff;--blue:#ffffff;--green:#ffffff;--on:#fff;--glow:225 6 0;--road:#171717}
+:root[data-skin=audi]{--bg:#0e0e10;--surface:#18181b;--card:#232327;--line:#34343a;--mute:#b8b8bf;--rose:#ff3c1a;--dusk:#9a9aa2;--lime:#e8e8ec;--in:#e8e8ec;--blue:#e8e8ec;--green:#e8e8ec;--on:#fff;--glow:255 60 26;--road:#18181b}
+:root[data-skin=merc]{--bg:#0a0b0c;--surface:#141718;--card:#1d2123;--line:#2b3134;--mute:#aeb6bb;--rose:#00d2be;--dusk:#9aa3a8;--lime:#c6f8f2;--in:#c6f8f2;--blue:#c6f8f2;--green:#c6f8f2;--on:#00231f;--glow:0 210 190;--road:#141718}
+:root[data-skin=ferrari]{--bg:#150404;--surface:#210909;--card:#2e0f0f;--line:#46181a;--mute:#d7b3ae;--rose:#ff2800;--dusk:#b9a7a5;--lime:#fff200;--in:#fff200;--blue:#fff200;--green:#fff200;--on:#fff;--glow:255 40 0;--road:#210909}
+:root[data-skin=alpine]{--bg:#071036;--surface:#0c1a52;--card:#12236b;--line:#1f3388;--mute:#aab6ec;--rose:#ff4fb8;--dusk:#2f7dff;--lime:#7fd8ff;--in:#7fd8ff;--blue:#7fd8ff;--green:#7fd8ff;--on:#2a0018;--glow:255 79 184;--road:#0c1a52}
+:root[data-skin=williams]{--bg:#050f2a;--surface:#0a1a45;--card:#102559;--line:#1b3573;--mute:#a8bbe6;--rose:#00a3e0;--dusk:#6f86c9;--lime:#ffffff;--in:#ffffff;--blue:#ffffff;--green:#ffffff;--on:#001a26;--glow:0 163 224;--road:#0a1a45}
+:root[data-skin=cadillac]{--bg:#0b0b0c;--surface:#161618;--card:#202023;--line:#303034;--mute:#b9b9be;--rose:#d4d4d8;--dusk:#6b6b70;--lime:#e5c46b;--in:#e5c46b;--blue:#e5c46b;--green:#e5c46b;--on:#111;--glow:212 212 216;--road:#161618}
+:root[data-skin=mclaren]{--bg:#120b05;--surface:#1e1209;--card:#2a1a0d;--line:#3d2614;--mute:#d9bfa8;--rose:#ff8000;--dusk:#47c7fc;--lime:#ffffff;--in:#ffffff;--blue:#ffffff;--green:#ffffff;--on:#1a0d00;--glow:255 128 0;--road:#1e1209}
+:root[data-skin=aston]{--bg:#04130f;--surface:#0a2219;--card:#0f2e22;--line:#1b4434;--mute:#a6c4b6;--rose:#cedc00;--dusk:#3aa58c;--lime:#ffffff;--in:#ffffff;--blue:#ffffff;--green:#ffffff;--on:#102000;--glow:206 220 0;--road:#0a2219}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);background-image:repeating-linear-gradient(45deg,rgb(255 255 255/.018) 0 2px,transparent 2px 6px),repeating-linear-gradient(-45deg,rgb(0 0 0/.25) 0 2px,transparent 2px 6px);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;transition:background-color .4s}
+h1,h2,h3{font-family:var(--disp);font-weight:800;line-height:.98;margin:0;letter-spacing:-.005em;text-transform:uppercase}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:6px;overflow-x:auto;height:58px;scrollbar-width:none}
+nav b{flex:none;font:800 18px "Barlow Condensed",sans-serif;margin-right:auto;padding-right:16px}
+nav b{text-transform:uppercase;letter-spacing:.02em;font-size:21px!important}nav b i{font-style:normal;color:var(--rose)}
+nav a{flex:none;color:var(--mute);text-decoration:none;font-size:14px;font-weight:500;padding:7px 13px;border-radius:999px;transition:all .2s}
+nav a:hover{color:#fff}
+nav a.on{background:var(--rose);color:var(--on)}
+header{position:relative;overflow:hidden;padding:48px 0 56px}
+.orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;pointer-events:none;will-change:transform}
+.o1{width:520px;height:520px;background:#7a2e5c;top:-160px;right:-120px}
+.o2{width:420px;height:420px;background:#3b2a74;top:260px;left:-160px}
+.o3{width:300px;height:300px;background:#a0475f;bottom:-120px;right:30%}
+.hero{position:relative;z-index:1}
+.kick{display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:600;color:var(--lime);background:color-mix(in srgb,var(--lime) 10%,transparent);border:1px solid color-mix(in srgb,var(--lime) 40%,transparent);padding:6px 14px;border-radius:999px}
+header h1{font-size:clamp(36px,6vw,76px);margin-top:18px;max-width:17ch}
+header h1 em{font-style:normal;color:var(--rose)}
+header .lede{font-size:clamp(17px,1.8vw,20px);color:var(--mute);margin:14px 0 0;max-width:60ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin-top:34px}
+@media(max-width:600px){.kpis{grid-template-columns:1fr 1fr}.kpi{padding:14px}.kpi b{font-size:30px}.kpi small{font-size:12px}}
+.kpi{background:linear-gradient(160deg,rgb(255 255 255/.07),rgb(255 255 255/.02));border:1px solid var(--line);border-radius:22px;padding:20px 22px}
+.kpi span{font-size:13px;color:var(--mute);font-weight:500}
+.kpi b{display:block;font:300 clamp(36px,4.6vw,56px)/1 "Barlow Condensed",sans-serif;letter-spacing:-.04em;margin:10px 0 8px;font-variant-numeric:tabular-nums}
+.kpi small{font-size:13px;color:var(--mute)}
+.kpi.r b{color:var(--rose)}.kpi.l b{color:var(--lime)}
+.kpi small .up{color:var(--lime);font-weight:700}.kpi small .dn{color:var(--rose);font-weight:700}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+button{font:700 15px Inter,sans-serif;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--rose);background:var(--rose);color:var(--on);cursor:pointer;transition:transform .15s,box-shadow .2s}
+button:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgb(var(--glow)/.35)}
+button.ghost{background:transparent;color:#fff;border-color:var(--line)}
+button.ghost:hover{border-color:var(--rose);box-shadow:none}
+button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+button:focus-visible,input:focus,select:focus{outline:2px solid var(--lime);outline-offset:2px}
+#status{font-size:14px;color:var(--lime);min-height:1.5em;margin-top:10px}
+#bars{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;margin-top:22px}
+.sc{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:20px 20px 18px;display:grid;gap:12px;transition:transform .25s,border-color .25s}
+.sc:hover{transform:translateY(-4px);border-color:var(--dusk)}
+.sc.top{border:2px solid var(--rose);box-shadow:0 0 0 6px rgb(var(--glow)/.1),var(--sh)}
+.sc .hd{display:flex;justify-content:space-between;gap:10px;align-items:start}
+.sc .hd b{font:700 17px/1.2 "Barlow Condensed",sans-serif}
+.sc .hd small{display:block;color:var(--mute);font-weight:400;font-size:13px;font-family:Inter,sans-serif;margin-top:2px}
+.tag{flex:none;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--card);color:var(--mute)}
+.tag.top{background:var(--rose);color:var(--on)}
+.sc .big{font:300 46px/1 "Barlow Condensed",sans-serif;letter-spacing:-.04em;color:var(--rose);font-variant-numeric:tabular-nums}
+.sc .big small{font:500 13px Inter,sans-serif;color:var(--mute);letter-spacing:0;margin-left:6px}
+.meter{display:grid;gap:6px}
+.meter div{display:grid;grid-template-columns:3.4em minmax(0,1fr) auto;gap:8px;align-items:center;font-size:12px;color:var(--mute)}
+.meter i{display:block;height:8px;border-radius:999px;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.meter em{font-style:normal;color:#fff;font-weight:600;font-variant-numeric:tabular-nums}
+.lease{background:var(--rose)}.loan{background:var(--dusk)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid var(--line);padding-top:12px}
+.stats span{display:block;font-size:12px;color:var(--mute)}
+.stats b{font:500 20px "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.stats .lime{color:var(--lime)}
+.win{font-size:13px;font-weight:700;color:var(--lime)}
+.win.lose{color:var(--dusk)}
+.speed{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.speed i{position:absolute;right:-10%;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,rgb(var(--glow)/.7));will-change:transform}
+.stripes{position:absolute;top:-10%;bottom:-10%;right:14%;width:120px;transform:skewX(-14deg);background:linear-gradient(90deg,var(--rose) 0 38%,transparent 38% 62%,var(--lime) 62% 100%);opacity:.14;pointer-events:none;will-change:transform}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:repeating-conic-gradient(var(--ink) 0 25%,transparent 0 50%) 0 0/14px 14px;opacity:.85}
+.herogrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:center}
+@media(max-width:820px){.herogrid{grid-template-columns:1fr}}
+.gauge{margin:0;background:radial-gradient(circle at 50% 85%,rgb(var(--glow)/.18),transparent 65%),var(--surface);border:1px solid var(--line);border-radius:26px;padding:16px 16px 12px;text-align:center;box-shadow:var(--sh)}
+.gauge svg{width:100%;max-width:360px;display:block;margin:0 auto}
+.gauge figcaption{font:600 14px var(--disp);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.skins{display:flex;gap:6px;margin-right:12px;flex:none}
+.sw{width:30px;height:30px;min-height:30px;padding:0;border-radius:50%;border:2px solid var(--line);cursor:pointer}
+.sw[data-skin=rb]{background:linear-gradient(135deg,#1e2f6e 0 45%,#e8202a 45% 75%,#ffc906 75%)}
+.sw[data-skin=rbulls]{background:linear-gradient(135deg,#f4f6fb 0 45%,#1e4fff 45% 75%,#ff2d3d 75%)}
+.sw[data-skin=haas]{background:linear-gradient(135deg,#f2f2f2 0 45%,#e10600 45% 75%,#1a1a1a 75%)}
+.sw[data-skin=audi]{background:linear-gradient(135deg,#2a2a2e 0 45%,#ff3c1a 45% 75%,#bfc0c6 75%)}
+.sw[data-skin=merc]{background:linear-gradient(135deg,#c0c6cc 0 45%,#00d2be 45% 75%,#0a0b0c 75%)}
+.sw[data-skin=ferrari]{background:linear-gradient(135deg,#ff2800 0 45%,#ff2800 45% 75%,#fff200 75%)}
+.sw[data-skin=alpine]{background:linear-gradient(135deg,#0a2fd6 0 45%,#ff4fb8 45% 75%,#7fd8ff 75%)}
+.sw[data-skin=williams]{background:linear-gradient(135deg,#0a1f5c 0 45%,#00a3e0 45% 75%,#ffffff 75%)}
+.sw[data-skin=cadillac]{background:linear-gradient(135deg,#f2f2f2 0 45%,#1a1a1a 45% 75%,#e5c46b 75%)}
+.sw[data-skin=mclaren]{background:linear-gradient(135deg,#ff8000 0 45%,#ff8000 45% 75%,#47c7fc 75%)}
+.sw[data-skin=aston]{background:linear-gradient(135deg,#00594f 0 45%,#00594f 45% 75%,#cedc00 75%)}
+.skins{position:relative;align-items:center}
+#thBtn{display:flex;align-items:center;gap:8px;min-height:38px;padding:0 12px 0 6px;background:var(--card);color:var(--ink);border:1px solid var(--line);font:600 13px Inter,sans-serif}
+#thBtn .sw{width:26px;height:26px;min-height:26px;border:0;pointer-events:none}
+#thPanel{position:fixed;top:64px;right:12px;z-index:40;width:min(560px,calc(100vw - 24px));background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--sh);display:none}
+#thPanel.open{display:block}
+#thPanel h4{margin:0 0 12px;font:800 18px var(--disp);text-transform:uppercase;letter-spacing:.03em}
+.thgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tht{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 12px 8px 8px;border-radius:14px;background:var(--card);color:var(--ink);border:2px solid transparent;font:600 14px Inter,sans-serif;text-align:left}
+.tht .sw{width:34px;height:34px;min-height:34px;flex:none;border:0;pointer-events:none}
+.tht.on{border-color:var(--rose)}
+.tht:hover{box-shadow:none;border-color:var(--line)}
+.sw.on{border-color:var(--ink);transform:scale(1.12)}
+.sw:hover{transform:scale(1.12);box-shadow:none}
+.sc::before{content:"";position:absolute;left:22px;right:22px;top:-1px;height:4px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,var(--rose) 0 45%,transparent 45% 55%,var(--lime) 55%)}
+.meter i{background-image:repeating-linear-gradient(90deg,transparent 0 9px,rgb(0 0 0/.35) 9px 11px)!important;background-color:var(--rose)}
+.meter i.loan{background-color:var(--dusk)}
+.kpi b,.sc .big,.fig b,.stats b{font-family:var(--disp)!important;font-weight:700!important;letter-spacing:-.01em!important}
+.kpi b{font-size:clamp(34px,4.2vw,58px)!important}
+@media(max-width:600px){.kpi b{font-size:27px!important}.sc .big{font-size:44px!important}}
+.sc .big{font-size:52px!important}
+.stats b{font-size:24px!important}
+.kick{text-transform:uppercase;letter-spacing:.08em;font-family:var(--disp);font-size:15px!important}
+</style>
+<nav><div class="wrap"><b>Lease <i>vs</i> loan</b><span class="skins"><button id="thBtn" aria-haspopup="true" aria-expanded="false" aria-controls="thPanel"><span class="sw" id="thDot"></span><span id="skname">Theme</span></button></span><a href="#ctc">CTC</a><a href="#payslip">Payslip</a><a href="#cars">Cars</a><a href="#running">Fuel</a><a href="#lease">Lease</a><a href="#loan">Loan</a><a href="#summary">Summary</a><a href="#verdict">Verdict</a></div></nav>
+<div id="thPanel" role="dialog" aria-label="Choose a colour theme"><h4>Team colours</h4><div class="thgrid"><button class="tht" data-skin="rb"><span class="sw" data-skin="rb"></span>Red Bull</button><button class="tht" data-skin="rbulls"><span class="sw" data-skin="rbulls"></span>Racing Bulls</button><button class="tht" data-skin="haas"><span class="sw" data-skin="haas"></span>Haas</button><button class="tht" data-skin="audi"><span class="sw" data-skin="audi"></span>Audi</button><button class="tht" data-skin="merc"><span class="sw" data-skin="merc"></span>Mercedes</button><button class="tht" data-skin="ferrari"><span class="sw" data-skin="ferrari"></span>Ferrari</button><button class="tht" data-skin="alpine"><span class="sw" data-skin="alpine"></span>Alpine</button><button class="tht" data-skin="williams"><span class="sw" data-skin="williams"></span>Williams</button><button class="tht" data-skin="cadillac"><span class="sw" data-skin="cadillac"></span>Cadillac</button><button class="tht" data-skin="mclaren"><span class="sw" data-skin="mclaren"></span>McLaren</button><button class="tht" data-skin="aston"><span class="sw" data-skin="aston"></span>Aston Martin</button></div></div>
+<header><div class="speed" aria-hidden="true"><i data-dx="0.9" style="top:18%;width:38%"></i><i data-dx="1.4" style="top:31%;width:22%"></i><i data-dx="0.6" style="top:52%;width:46%"></i><i data-dx="1.1" style="top:71%;width:28%"></i><i data-dx="1.7" style="top:86%;width:18%"></i></div><div class="stripes" data-speed="0.18" aria-hidden="true"></div>
+<div class="wrap hero">
+<div class="herogrid"><div>
+<span class="kick" id="kick">After tax, side by side</span>
+<h1 id="headline">Lease vs loan, after tax</h1>
+<p class="lede" id="sub">Every rupee, every car.</p>
+</div>
+<figure class="gauge" aria-label="Monthly cost gauge"><svg viewBox="0 0 300 220"><defs><linearGradient id="arc" x1="0" x2="1"><stop offset="0" stop-color="var(--lime)"/><stop offset=".6" stop-color="var(--rose)"/><stop offset="1" stop-color="var(--red)"/></linearGradient></defs>
+<path d="M30 160 A120 120 0 0 1 270 160" fill="none" stroke="var(--card)" stroke-width="18" stroke-linecap="round"/>
+<path id="garc" d="M30 160 A120 120 0 0 1 270 160" fill="none" stroke="url(#arc)" stroke-width="18" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/>
+<g id="ticks"></g><line id="needle" x1="150" y1="160" x2="150" y2="76" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" style="transform-origin:150px 160px;transition:transform 1.2s cubic-bezier(.2,1.4,.4,1)"/><circle cx="150" cy="160" r="10" fill="var(--rose)"/>
+<text id="gval" x="150" y="212" text-anchor="middle" fill="var(--ink)" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="44"></text></svg>
+<figcaption id="gcap">Cheapest lease vs most expensive loan</figcaption></figure>
+</div>
+<div class="kpis" id="kpis"></div>
+<div id="bars"></div>
+<div class="tools"><button id="add">Add a car</button><button class="ghost" id="pdf">Download PDF</button><button class="ghost" id="csv">Download CSV</button><button class="ghost" id="reset">Reset to sample values</button></div>
+<div id="status" role="status"></div>
+</div></header>
+
+<style>
+section{padding:72px 0 24px}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+h2{font-size:clamp(30px,4vw,46px)}
+h2::after{content:"";display:block;width:84px;height:10px;margin-top:14px;background:repeating-conic-gradient(var(--ink) 0 25%,transparent 0 50%) 0 0/10px 10px;border-left:6px solid var(--rose)}
+h3{font-size:19px;margin:28px 0 12px}
+.hint{color:var(--mute);font-size:16px;margin:14px 0 24px;max-width:72ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px}
+.card.flush{padding:4px 0;overflow:hidden}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+label.f{display:grid;gap:6px;font-size:13px;color:var(--mute);font-weight:500}
+input,select{font:16px Inter,sans-serif;color:var(--in);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;width:100%;transition:border-color .2s}
+input:hover,select:hover{border-color:var(--dusk)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}
+th,td{padding:9px 14px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tbody tr:last-child td{border-bottom:0}
+th:first-child,td:first-child{text-align:left;white-space:normal;color:var(--mute)}
+.cars th:first-child,.cars td:first-child{position:sticky;left:0;background:var(--surface);min-width:12em;max-width:17em;z-index:1}
+thead th{font-weight:700;vertical-align:bottom;background:var(--surface);padding-top:16px;white-space:normal;color:#fff}
+.chip{display:grid;gap:8px;justify-items:end;font:700 14px/1.2 "Barlow Condensed",sans-serif}
+.chip span{white-space:normal;max-width:10.5em;text-align:right;display:block}
+.chip select{min-height:32px;padding:3px 30px 3px 12px;font-size:13px;font-weight:700;border-radius:999px;width:auto;color:var(--on);background:var(--rose);border:0}
+.chip select[data-fuel=Diesel]{background:#ffc46b;color:#221400}.chip select[data-fuel=CNG]{background:#8fd3ff;color:#001a2a}.chip select[data-fuel=EV]{background:#7dff9a;color:#002a0c}
+td input,td select{min-height:36px;padding:6px 10px;text-align:right;width:9.5em;font-size:15px}
+td input.t{text-align:left}
+tr.h td{font:700 15px var(--disp);letter-spacing:.06em;text-transform:uppercase;color:var(--rose)!important;padding-top:20px;background:rgb(var(--glow)/.05)}
+tr.h td:first-child{background:var(--surface)}
+tr.k td{font:700 20px var(--disp);color:var(--ink);background:rgb(var(--glow)/.1)}
+tr.k td:first-child{background:var(--card);font:600 14px Inter,sans-serif;color:#fff}
+td.bad{color:var(--red)!important;font-weight:700}
+td.good{color:var(--lime)!important;font-weight:700}
+.x{min-height:26px;padding:0 10px;font-size:12px;background:transparent;color:var(--mute);border:1px solid var(--line)}
+.note{font-size:14px;color:var(--mute);margin-top:16px;max-width:85ch}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:18px}
+.fig{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px 22px}
+.fig b{display:block;font:300 44px/1 "Barlow Condensed",sans-serif;letter-spacing:-.04em;margin:10px 0 8px;color:#fff}
+.fig:first-child b{color:var(--rose)}.fig:nth-child(3) b{color:var(--lime)}
+.fig span{font-size:13px;color:var(--mute)}
+</style>
+
+<section id="ctc"><div class="wrap reveal">
+<h2>CTC structure</h2>
+<p class="hint">Sample figures are filled in; replace them with your own. Monthly salary components from your payslip, plus anything else in your CTC. The split shows each part a month, a year and as a share of CTC.</p>
+<div class="card"><div class="grid" id="g_ctc"></div></div>
+<h3>CTC split</h3>
+<div class="card flush scroll"><table id="ctcTable"></table></div>
+</div></section>
+
+<section id="payslip"><div class="wrap reveal">
+<h2>Payslip, tax and policy</h2>
+<p class="hint">Today's deductions, your tax regime and the company car policy limits. Tax is worked out on FY 2026-27 slabs, so the lease saving is exact rather than a flat 31.2%.</p>
+<div class="card"><div class="grid" id="g_pay"></div></div>
+<h3>Company car policy</h3>
+<p class="hint" style="margin-top:0">Pick your band to fill the limits from the policy table, or type your own values (the band switches to Custom).</p>
+<div class="card"><div class="grid" id="g_pol"></div></div>
+<div class="card flush scroll" style="margin-top:16px"><table id="bandTable"></table></div>
+<div class="two">
+<div><h3>Payslip today</h3><div class="card flush scroll"><table id="payTable"></table></div></div>
+<div><h3>Policy limits</h3><div class="card flush scroll"><table id="polTable"></table></div></div>
+</div>
+</div></section>
+
+<section id="cars"><div class="wrap reveal">
+<h2>Cars</h2>
+<p class="hint">One column per car. Change the fuel in the coloured pill at the top of any table and every section follows. The perk taxed on a company car is ₹5,000 a month up to 1.6L engines and EVs, ₹7,000 above.</p>
+<div class="card flush scroll"><table class="cars" id="t_cars"></table></div>
+</div></section>
+
+<section id="running"><div class="wrap reveal">
+<h2>Fuel and range</h2>
+<p class="hint">Switching a car's fuel fills in typical mileage and tank size; edit them to match the brochure. Prices by fuel type and your monthly kilometres. Petrol and diesel are per litre, CNG per kg, EV per kWh (unit). Set each car's mileage and tank or battery size to see range and cost per fill. On a lease, fuel is reimbursed tax-free up to the yearly limit; for an EV only public charging bills count (policy 3.5.2).</p>
+<div class="card"><div class="grid" id="g_run"></div></div>
+<div class="card flush scroll" style="margin-top:18px"><table class="cars" id="t_run"></table></div>
+</div></section>
+
+<section id="lease"><div class="wrap reveal">
+<h2>Company car lease</h2>
+<p class="hint">Dealer invoice raised to the leasing company, your monthly rental, buyback, one-time costs, and what the lease does to your payslip.</p>
+<div class="card flush scroll"><table class="cars" id="t_lease"></table></div>
+<p class="note">Enter the rental from a quote that already reflects any dealer discount; the discount lowers the car value used for the policy cap and the buyback. Registration is usually financed with road tax on a lease. Fuel reimbursement is carved out of your Special Allowance and paid back tax-free, so it is already inside the take-home figure.</p>
+</div></section>
+
+<section id="loan"><div class="wrap reveal">
+<h2>Outright purchase with a bank loan</h2>
+<p class="hint">Dealer invoice in the same layout as a proforma invoice, the loan, and the costs you carry yourself. Costs are counted up to the lease tenure so both options end with you owning the car; if the loan runs longer, the balance still owed is added.</p>
+<div class="card flush scroll"><table class="cars" id="t_loan"></table></div>
+<p class="note">TCS (1% when the ex-showroom price is above ₹10L) is paid upfront and comes back through your tax return, so it is credited back in the total cost.</p>
+</div></section>
+
+<section id="summary"><div class="wrap reveal">
+<h2>Summary</h2>
+<div class="card flush scroll"><table class="cars" id="t_sum"></table></div>
+</div></section>
+
+<style>
+#vtext h3{font-size:22px;margin:26px 0 10px}
+#vtext h3:first-child{margin-top:0}
+#vtext p{max-width:76ch;margin:8px 0}
+#vtext ul{margin:8px 0 18px;padding-left:20px;max-width:76ch;color:var(--mute)}
+#vtext ul b{color:#fff}
+#vtext li{margin:6px 0}
+#vtext li.bad{color:var(--red)}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:4px 11px;border-radius:999px;background:var(--lime);color:var(--bg);margin-left:8px;vertical-align:2px}
+.pill.loanp{background:var(--dusk);color:#fff}
+.pill.warn{background:var(--red);color:#fff}
+footer{padding:40px 0 60px;font-size:12px;color:var(--mute);border-top:1px solid var(--line);margin-top:60px}
+</style>
+<section id="verdict"><div class="wrap reveal">
+<h2>Final verdict</h2>
+<div class="figs" id="vfigs"></div>
+<div class="card" id="vtext"></div>
+</div></section>
+<footer><div class="wrap">Figures are estimates for your own decision, not financial or tax advice. Confirm the buyback GST rate and any dealer figures marked as estimates before signing.</div></footer>
+
+<script>
+{
+const DEF_G0={basic:100000,hra:50000,spec:80000,epf:12000,grat:0,bonus:0,octc:0,pf:12000,pt:200,can:0,tds:33410,regime:"new",oded:0,band:"LPB",fm:154000,cappct:30,cap36:1400000,cap48:1750000,cap60:2100000,km:1000,pPetrol:111.68,pDiesel:97.5,pCNG:89,pEV:18,evPublic:100,rate:7.89,down:500000,bbgst:18,xfer:5000};
+const DEF_G=DEF_G0;
+const car=(o)=>Object.assign({name:"New car",variant:"",fuel:"Petrol",cc:1200,eff:14,tank:40,gst:18,ten:48,kmlim:65000,bbpct:21,lex:0,ldisc:0,lrt:0,lins:0,lfast:0,lacc:0,ltcs:0,rent:0,fmc:0,oex:0,odisc:0,ort:0,oins:0,ofast:600,oreg:15000,oacc:0,oten:48,oren:20000,omnt:8000},o);
+const DEF_C=()=>[
+car({name:"Honda Elevate",variant:"VX CVT",cc:1498,eff:13,tank:40,gst:40,ten:48,bbpct:21,lex:1547000,lrt:299531,rent:46475,fmc:2685.68,oex:1547000,ort:291919,oins:41504,ofast:600,oreg:17310,oacc:2900,oten:48,oren:25000,omnt:9000}),
+car({name:"Honda Elevate",variant:"ZX CVT",cc:1498,eff:13,tank:40,gst:40,ten:48,bbpct:21,lex:1697000,lrt:327836,rent:50954.09,fmc:2916.96,oex:1697000,ort:320224,oins:43840,ofast:600,oreg:17310,oacc:2900,oten:48,oren:27500,omnt:9000}),
+car({name:"Maruti Fronx",variant:"Zeta 1.0 Turbo 6AT",cc:998,eff:14,tank:37,gst:18,ten:36,bbpct:23,lex:1108900,lrt:214061,rent:39300.27,fmc:1209.5,oex:1108900,ort:209000,oins:33000,ofast:600,oreg:15000,oten:36,oren:20500,omnt:7200}),
+car({name:"Toyota Taisor",variant:"G 1.0 Turbo AT",cc:998,eff:14,tank:37,gst:18,ten:36,bbpct:23,lex:1186000,lrt:229410,rent:42051.02,fmc:1273.21,oex:1186000,ort:224000,oins:35000,ofast:600,oreg:15000,oten:36,oren:22000,omnt:7200}),
+car({name:"Kia Seltos",variant:"G1.5 6MT HTE",cc:1497,eff:14,tank:50,gst:40,ten:48,bbpct:21,lex:1099000,lrt:207381,lfast:650,lacc:78000,rent:0,fmc:0,oex:1099000,ort:207381,oins:38000,ofast:650,oreg:3662,oacc:78000,oten:48,oren:24000,omnt:8000})];
+const KEY="carLeaseLoan.v3";try{localStorage.removeItem("carLeaseLoan.v1");localStorage.removeItem("carLeaseLoan.v2")}catch(e){}
+const KEY_V=3,MAX=10;
+const clone=o=>JSON.parse(JSON.stringify(o));
+let S;
+function load(d){S=d&&d.v===KEY_V&&d.g&&Array.isArray(d.c)?d:null;if(!S){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}if(S&&S.v!==KEY_V)S=null}if(!S||!S.g||!Array.isArray(S.c))S={v:KEY_V,g:clone(DEF_G),c:DEF_C()};S.v=KEY_V;S.g=Object.assign(clone(DEF_G),S.g);S.c=S.c.map(car)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}window.claude?.hot?.snapshot?.(()=>S)}
+const n=v=>{const x=parseFloat(String(v??"").replace(/,/g,""));return isFinite(x)?x:0};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let PDFMODE=false;
+const R$=()=>PDFMODE?"Rs ":"₹";
+const inr=v=>(v<0?"-":"")+R$()+Math.round(Math.abs(v)).toLocaleString("en-IN");
+const lakh=v=>(v<0?"-":"")+R$()+(Math.abs(v)/1e5).toFixed(2)+"L";
+const FMT={inr,lakh,num:v=>Math.round(v).toLocaleString("en-IN"),pct:v=>(Math.round(v*10)/10)+"%",dec:v=>(Math.round(v*100)/100).toString(),txt:v=>v,ok:v=>v?"OK":"Check"};
+
+// ---------- tax ----------
+function slabTax(t,regime){if(t<=0)return 0;let s,tax=0,prev=0;
+ if(regime==="old"){s=[[250000,0],[500000,.05],[1000000,.2],[1e15,.3]];}else{s=[[400000,0],[800000,.05],[1200000,.1],[1600000,.15],[2000000,.2],[2400000,.25],[1e15,.3]]}
+ for(const[l,r]of s){if(t>prev)tax+=(Math.min(t,l)-prev)*r;prev=l}
+ if(regime==="old"?t<=500000:t<=1200000)tax=0;
+ let sc=t>2e7?(regime==="old"?.25:.25):t>1e7?.15:t>5e6?.1:0;tax*=1+sc;return tax*1.04}
+
+function G(){const g={};for(const k in S.g)g[k]=(k==="regime"||k==="band")?S.g[k]:n(S.g[k]);
+ g.gross=g.basic+g.hra+g.spec;g.ctcM=g.gross+g.epf;g.ctcA=g.ctcM*12+g.grat+g.bonus+g.octc;
+ g.sd=g.regime==="old"?50000:75000;g.taxable=g.gross*12+g.bonus-g.sd-(g.regime==="old"?g.oded:0);
+ g.taxA=slabTax(g.taxable,g.regime);g.tdsCalc=g.taxA/12;
+ g.net=g.gross-g.pf-g.pt-g.can-g.tds;g.cap=Math.min(g.cappct/100*g.gross,g.spec);
+ g.price={Petrol:g.pPetrol,Diesel:g.pDiesel,CNG:g.pCNG,EV:g.pEV};g.unit={Petrol:"litre",Diesel:"litre",CNG:"kg",EV:"kWh"};return g}
+
+function calc(c0,g){const c={};for(const k in c0)c[k]=["name","variant","fuel"].includes(k)?c0[k]:n(c0[k]);
+ const H=c.ten||36;c.H=H;
+ c.perk=(c.fuel==="EV"||c.cc<=1600)?5000:7000;
+ c.vcap=H<=36?g.cap36:H<=48?g.cap48:g.cap60;
+ c.uprice=g.price[c.fuel]||0;c.unit=g.unit[c.fuel]||"litre";
+ c.fuelM=c.eff?g.km/c.eff*c.uprice:0;c.range=c.eff*c.tank;c.fill=c.tank*c.uprice;c.perkm=g.km?c.fuelM/g.km:0;
+ c.claimable=c.fuel==="EV"?c.fuelM*g.evPublic/100:c.fuelM;
+ c.fclaim=Math.min(c.claimable,g.fm/12);
+ // lease invoice
+ const gr=c.gst/100;
+ c.lval=c.lex-c.ldisc;c.lnet=c.lval/(1+gr);c.lcgst=(c.lval-c.lnet)/2;c.lsgst=c.lcgst;
+ c.linv=c.lval+c.lrt+c.lins+c.lfast+c.lacc+c.ltcs;
+ c.lmon=c.rent+c.fmc;c.complete=c.lmon>0;
+ c.bb=c.lnet*c.bbpct/100;c.bbg=c.bb*(1+g.bbgst/100);
+ c.lup=c.lins+c.lfast+c.lacc+c.ltcs;
+ const tL=slabTax(g.taxable-12*(c.lmon+c.fclaim)+12*c.perk,g.regime);
+ c.dTax=(g.taxA-tL)/12;c.tdsL=g.tds-c.dTax;
+ c.leff=c.lmon-c.dTax;c.lpay=g.net-c.lmon+c.dTax;c.lleft=c.lpay-c.fuelM;
+ c.ltc=c.leff*H+c.bbg+g.xfer+c.lup;
+ c.kmproj=g.km*H;c.chkVal=c.lval<=c.vcap;c.chkCap=c.lmon<=g.cap;c.chkKm=c.kmproj<=c.kmlim;
+ // loan invoice
+ c.oval=c.oex-c.odisc;c.onet=c.oval/(1+gr);c.ocgst=(c.oval-c.onet)/2;c.osgst=c.ocgst;
+ c.otcs=c.oval>1e6?c.oval*.01:0;
+ c.otot=c.oval+c.otcs+c.ort+c.oins+c.ofast+c.oreg+c.oacc;
+ c.odown=Math.min(g.down,c.otot-c.otcs);c.oamt=Math.max(0,c.otot-c.otcs-c.odown);
+ const r=g.rate/1200,N=c.oten||H;c.oemi=c.oamt?(r?c.oamt*r*(1+r)**N/((1+r)**N-1):c.oamt/N):0;c.oint=c.oemi*N-c.oamt;
+ const paid=Math.min(N,H);c.obal=N>H?(r?c.oamt*(1+r)**H-c.oemi*((1+r)**H-1)/r:c.oamt-c.oemi*H):0;
+ c.oins_r=c.oren*Math.max(0,H/12-1);c.osrv=c.omnt*H/12;c.orun=(c.oins_r+c.osrv)/H;
+ c.oout=c.oemi+c.orun+c.fuelM;c.opay=g.net;c.oleft=g.net-c.oout;c.oup=c.odown+c.otcs;
+ c.otc=c.odown+c.otcs+c.oemi*paid+c.obal+c.oins_r+c.osrv-c.otcs;
+ c.save=c.otc-c.ltc;c.mdiff=c.lleft-c.oleft;
+ return c}
+
+// ---------- row specs ----------
+// t: i number input, t text, f fuel select, g gst select, n tenure select, c calc, k key calc, h header, o ok-check
+const CARS=[["name","Make & model","t"],["variant","Variant","t"],["cc","Engine (cc, 0 for EV)","i"],["gst","GST rate on car","g"],["ten","Lease tenure (months)","n"],["perk","Taxable car perk / month","c","inr"],["vcap","Policy max car value for tenure","c","inr"]];
+const LEASE=[["","Dealer invoice (to leasing company)","h"],["lex","Ex-showroom price (incl. GST)","i"],["ldisc","Dealer cash discount","i"],["lnet","Net selling price (pre-GST)","c","inr"],["lcgst","CGST","c","inr"],["lsgst","SGST","c","inr"],["lval","Car value after discount","c","inr"],["lrt","Road tax (financed in rental)","i"],["lins","Insurance (0 = company pays)","i"],["lfast","FASTag","i"],["lacc","Accessories paid by you","i"],["ltcs","TCS (0 = lessor pays)","i"],["linv","Invoice total","k","inr"],
+["","Monthly lease","h"],["rent","Lease rental / month (incl. GST)","i"],["fmc","Fleet management / month (incl. GST)","i"],["lmon","Total lease monthly (salary deduction)","k","inr"],
+["","Buyback","h"],["bbpct","Buyback % of pre-GST value","i"],["bb","Buyback (excl. GST)","c","inr"],["bbg","Buyback with GST","c","inr"],["kmlim","Lease km limit","i"],["kmproj","Projected km over tenure","c","num"],
+["","Tax and payslip","h"],["fclaim","Fuel reimbursed tax-free / month","c","inr"],["dTax","Income tax saved / month (slab-exact)","c","inr"],["tdsL","New TDS on payslip","c","inr"],["leff","Post-pretax effective monthly cost","k","inr"],["lpay","Payslip take-home with lease","k","inr"],["lleft","Left after car + fuel","c","inr"],["lup","Upfront paid by you","c","inr"],["ltc","Total cost until you own it","k","lakh"],
+["","Checks","h"],["chkVal","Car value within policy cap","o"],["chkCap","Deduction within monthly limit","o"],["chkKm","Projected km within lease limit","o"]];
+const LOAN=[["","Dealer invoice (proforma layout)","h"],["oex","Ex-showroom price (incl. GST)","i"],["odisc","Dealer cash discount","i"],["onet","Net selling price (pre-GST)","c","inr"],["ocgst","CGST","c","inr"],["osgst","SGST","c","inr"],["oval","Total ex-showroom after discount","c","inr"],["otcs","TCS @1% (if above ₹10L)","c","inr"],["ort","Road tax","i"],["oins","Insurance (year 1)","i"],["ofast","FASTag","i"],["oreg","Registration & handling","i"],["oacc","Accessories","i"],["otot","Total on-road cost","k","inr"],
+["","Loan","h"],["odown","Down payment","c","inr"],["oamt","Loan amount (excl. TCS)","c","inr"],["oten","Loan tenure (months)","i"],["oemi","Loan EMI","k","inr"],["oint","Total interest over loan","c","inr"],["obal","Loan balance left at lease end","c","inr"],
+["","Your own running costs","h"],["oren","Insurance renewal / year (year 2+)","i"],["omnt","Servicing / year","i"],["orun","Insurance + servicing / month (avg)","c","inr"],["fuelM","Fuel / month (from your pocket)","c","inr"],["oout","Final monthly outflow","k","inr"],
+["","Payslip","h"],["oemi","Post-pretax effective monthly cost (no tax benefit)","c","inr"],["opay","Payslip take-home","k","inr"],["oleft","Left after car + fuel","c","inr"],["oup","Upfront paid by you","c","inr"],["otc","Total cost until you own it","k","lakh"]];
+const RUN=[["","Price","h"],["fuel","Fuel type","c","txt"],["unit","Priced per","c","txt"],["uprice","Price per unit","c","dec"],["","Range","h"],["eff","Mileage (km per litre / kg / kWh)","i"],["tank","Tank or battery size (litre / kg / kWh)","i"],["range","Range on a full tank or charge (km)","k","num"],["fill","Cost of a full tank or charge","c","inr"],["","Monthly running","h"],["fuelM","Fuel cost / month","k","inr"],["perkm","Cost per km","c","dec"],["claimable","Claimable under lease / month","c","inr"],["fclaim","Reimbursed tax-free (within limit)","c","inr"]];
+const SUM=[["fuel","Fuel","c","txt"],["H","Ownership point (months)","c","num"],["leff","Lease: effective monthly","k","inr"],["oemi","Loan: EMI","k","inr"],["lpay","Lease: payslip take-home","c","inr"],["opay","Loan: payslip take-home","c","inr"],["lleft","Lease: left after car + fuel","c","inr"],["oleft","Loan: left after car + fuel","c","inr"],["lup","Lease: upfront","c","inr"],["oup","Loan: upfront","c","inr"],["ltc","Lease: total cost","c","lakh"],["otc","Loan: total cost","c","lakh"],["save","Lease saves","k","lakh"],["best","Better option","c","txt"]];
+const SEL={f:["Petrol","Diesel","CNG","EV"],g:[["5","5%"],["18","18%"],["28","28%"],["40","40%"]],n:[["36","36"],["48","48"],["60","60"]]};
+
+const GCTC=[["basic","Basic / month"],["hra","HRA / month"],["spec","Special allowance / month"],["epf","Employer PF / month"],["grat","Gratuity / year (if in CTC)"],["bonus","Bonus / year (taxable)"],["octc","Other CTC / year (insurance etc.)"]];
+const GPAY=[["pf","PF (employee) / month"],["pt","Professional tax / month"],["can","Canteen / month"],["tds","Income tax (TDS) on payslip"],["regime","Tax regime","sel"],["oded","Old-regime deductions / year (80C, HRA…)"],["rate","Loan interest % / year"],["down","Loan down payment"],["bbgst","GST on buyback %"],["xfer","Buyback transfer / RTO"]];
+const GPOL=[["band","Your band","sel"],["fm","Fuel & maintenance allowed / year"],["cap36","Max car value, 3 years"],["cap48","Max car value, 4 years"],["cap60","Max car value, 5 years"],["cappct","Max lease as % of fixed pay"]];
+const BANDS={LPB:{name:"Lead Professional Band (LPB)",cap36:1400000,cap48:1750000,cap60:2100000,fm:154000},SPB:{name:"Senior Professional Band (SPB)",cap36:2100000,cap48:2650000,cap60:3200000,fm:204000}};
+const GOPT={regime:[["new","New regime"],["old","Old regime"]],band:[["LPB","LPB"],["SPB","SPB"],["Custom","Custom"]]};
+const GRUN=[["km","Monthly running (km)"],["pPetrol","Petrol ₹ / litre"],["pDiesel","Diesel ₹ / litre"],["pCNG","CNG ₹ / kg"],["pEV","EV charging ₹ / kWh (unit)"],["evPublic","EV: % charged at public stations"]];
+
+function gField([k,l,t]){if(t==="sel")return `<label class="f">${l}<select id="g_${k}" data-g="${k}">${GOPT[k].map(([v,lb])=>`<option value="${v}"${S.g[k]===v?" selected":""}>${lb}</option>`).join("")}</select></label>`;
+ return `<label class="f">${l}<input id="g_${k}" data-g="${k}" inputmode="decimal" value="${esc(S.g[k])}"></label>`}
+function renderGlobals(){document.getElementById("g_ctc").innerHTML=GCTC.map(gField).join("");document.getElementById("g_pay").innerHTML=GPAY.map(gField).join("");document.getElementById("g_pol").innerHTML=GPOL.map(gField).join("");document.getElementById("g_run").innerHTML=GRUN.map(gField).join("")}
+
+function cell(c,i,[k,l,t,f]){
+ if(t==="i"||t==="t")return `<td><input id="c${i}_${k}" class="${t==="t"?"t":""}" data-c="${i}" data-k="${k}" ${t==="i"?'inputmode="decimal"':''} value="${esc(c[k])}"></td>`;
+ if(t==="f"||t==="g"||t==="n"){const opts=SEL[t].map(o=>Array.isArray(o)?o:[o,o]);return `<td><select id="c${i}_${k}" data-c="${i}" data-k="${k}">${opts.map(([v,lb])=>`<option value="${v}"${String(c[k])===v?" selected":""}>${lb}</option>`).join("")}</select></td>`}
+ return `<td data-o="${i}" data-k="${k}" data-t="${t}" data-f="${f||""}"></td>`}
+function table(id,rows,del){const el=document.getElementById(id);
+ const head=`<thead><tr><th>Item</th>${S.c.map((c,i)=>`<th><div class="chip"><span data-hn="${i}"></span><select aria-label="Fuel type" data-fuel="${esc(c.fuel)}" data-c="${i}" data-k="fuel">${SEL.f.map(f=>`<option${c.fuel===f?" selected":""}>${f}</option>`).join("")}</select>${del?`<button class="x" data-del="${i}">Remove</button>`:""}</div></th>`).join("")}</tr></thead>`;
+ el.innerHTML=head+"<tbody>"+rows.map(r=>{const[k,l,t]=r;if(t==="h")return `<tr class="h"><td colspan="${S.c.length+1}">${l}</td></tr>`;
+  return `<tr class="${t==="k"?"k":""}"><td>${l}</td>${S.c.map((c,i)=>cell(c,i,r)).join("")}</tr>`}).join("")+"</tbody>"}
+function renderTables(){table("t_cars",CARS,true);table("t_lease",LEASE);table("t_loan",LOAN);table("t_run",RUN);table("t_sum",SUM);document.getElementById("add").disabled=S.c.length>=MAX;update()}
+
+function val(c,k,t,f){if(t==="o")return c.complete?(c[k]?"OK":"Over limit"):"—";if(k==="best")return c.complete?(c.save>0?"Lease":"Loan"):"Lease quote needed";
+ const v=c[k];if(typeof v==="string")return v;if(!c.complete&&["dTax","tdsL","leff","lpay","lleft","ltc","save","lmon"].includes(k)&&k!=="lmon")return "—";return (FMT[f]||FMT.inr)(v)}
+function update(){const g=G();const R=S.c.map(c=>calc(c,g));
+ // CTC table
+ const comp=[["Basic",g.basic*12],["HRA",g.hra*12],["Special allowance",g.spec*12],["Employer PF",g.epf*12],["Gratuity",g.grat],["Bonus",g.bonus],["Other",g.octc]].filter(x=>x[1]);
+ document.getElementById("ctcTable").innerHTML=`<thead><tr><th>Component</th><th>Monthly</th><th>Annual</th><th>% of CTC</th></tr></thead><tbody>${comp.map(([l,a])=>`<tr><td>${l}</td><td>${inr(a/12)}</td><td>${inr(a)}</td><td>${(a/g.ctcA*100).toFixed(1)}%</td></tr>`).join("")}<tr class="k"><td>Total CTC</td><td>${inr(g.ctcA/12)}</td><td>${inr(g.ctcA)}</td><td>100%</td></tr><tr><td>Fixed monthly pay (gross)</td><td>${inr(g.gross)}</td><td>${inr(g.gross*12)}</td><td>${(g.gross*12/g.ctcA*100).toFixed(1)}%</td></tr></tbody>`;
+ document.getElementById("payTable").innerHTML=`<tbody><tr><td>Gross pay</td><td>${inr(g.gross)}</td></tr><tr><td>PF (employee)</td><td>-${inr(g.pf)}</td></tr><tr><td>Professional tax</td><td>-${inr(g.pt)}</td></tr><tr><td>Canteen</td><td>-${inr(g.can)}</td></tr><tr><td>Income tax (payslip TDS)</td><td>-${inr(g.tds)}</td></tr><tr class="k"><td>Net take-home today</td><td>${inr(g.net)}</td></tr><tr><td>Taxable income / year (${g.regime} regime)</td><td>${inr(g.taxable)}</td></tr><tr><td>Tax by slabs / month (for checking)</td><td>${inr(g.tdsCalc)}</td></tr></tbody>`;
+ document.getElementById("bandTable").innerHTML=`<thead><tr><th>Band</th><th>3 years</th><th>4 years</th><th>5 years</th><th>Fuel & maintenance / year</th></tr></thead><tbody>${Object.entries(BANDS).map(([k,b])=>`<tr class="${g.band===k?"k":""}"><td>${k}${g.band===k?" (selected)":""}</td><td>${inr(b.cap36)}</td><td>${inr(b.cap48)}</td><td>${inr(b.cap60)}</td><td>${inr(b.fm)}</td></tr>`).join("")}${g.band==="Custom"?`<tr class="k"><td>Custom (selected)</td><td>${inr(g.cap36)}</td><td>${inr(g.cap48)}</td><td>${inr(g.cap60)}</td><td>${inr(g.fm)}</td></tr>`:""}</tbody>`;
+ document.getElementById("polTable").innerHTML=`<tbody><tr><td>Max lease deduction / month</td><td>${inr(g.cap)}</td></tr><tr><td>${g.cappct}% of fixed pay</td><td>${inr(g.cappct/100*g.gross)}</td></tr><tr><td>Special allowance</td><td>${inr(g.spec)}</td></tr><tr><td>Fuel & maintenance / month</td><td>${inr(g.fm/12)}</td></tr><tr><td>Max car value 3 / 4 / 5 yrs</td><td>${lakh(g.cap36)} / ${lakh(g.cap48)} / ${lakh(g.cap60)}</td></tr></tbody>`;
+ document.querySelectorAll("td[data-o]").forEach(td=>{const c=R[+td.dataset.o],k=td.dataset.k,t=td.dataset.t;td.textContent=val(c,k,t,td.dataset.f);
+  td.classList.toggle("bad",t==="o"&&c.complete&&!c[k]||k==="best"&&!c.complete);td.classList.toggle("good",k==="best"&&c.complete)});
+ document.querySelectorAll("[data-hn]").forEach(el=>{const c=S.c[+el.dataset.hn];el.textContent=c?(c.name+" "+c.variant).trim()||("Car "+(+el.dataset.hn+1)):""});
+ bars(R,g);verdict(R,g);save()}
+
+function bars(R,g){const ok=R.filter(c=>c.complete);const mx=Math.max(1,...ok.map(c=>Math.max(c.leff,c.oemi)));
+ const byEff=ok.slice().sort((a,b)=>a.leff-b.leff),best=byEff[0],all=ok.length&&ok.every(c=>c.save>0),big=ok.slice().sort((a,b)=>b.save-a.save)[0];
+ document.getElementById("bars").innerHTML=byEff.map((c,ix)=>`<div class="sc ${ix===0?"top":""}"><div class="hd"><b>${esc(c.name)}<small>${esc(c.variant)} · ${esc(c.fuel)} · ${c.H} mo</small></b><span class="tag ${ix===0?"top":""}">${ix===0?"Cheapest":"#"+(ix+1)}</span></div>
+ <div class="big">${inr(c.leff)}<small>/mo after tax</small></div>
+ <div class="meter"><div>Lease<i class="lease" style="width:${Math.max(4,c.leff/mx*100)}%"></i><em>${inr(c.leff)}</em></div><div>Loan<i class="loan" style="width:${Math.max(4,c.oemi/mx*100)}%"></i><em>${inr(c.oemi)}</em></div></div>
+ <div class="stats"><div><span>Lease saves</span><b class="${c.save>0?"lime":""}">${lakh(c.save)}</b></div><div><span>Take-home</span><b>${inr(c.lpay)}</b></div><div><span>Upfront, loan</span><b>${lakh(c.oup)}</b></div><div><span>Total, lease</span><b>${lakh(c.ltc)}</b></div></div>
+ <div class="win ${c.save>0?"":"lose"}">${c.save>0?"✓ Lease wins":"Loan wins"} by ${lakh(Math.abs(c.save))}</div></div>`).join("")||'<p>Enter a lease rental to compare.</p>';
+ document.getElementById("kpis").innerHTML=best?`<div class="kpi r"><span>Cheapest lease, after tax</span><b>${inr(best.leff)}</b><small>a month · ${esc(best.name)} ${esc(best.variant)}</small></div>
+ <div class="kpi"><span>Payslip take-home</span><b>${inr(best.lpay)}</b><small><span class="dn">−${inr(g.net-best.lpay)}</span> from ${inr(g.net)} today</small></div>
+ <div class="kpi l"><span>Biggest lease saving</span><b>${lakh(big.save)}</b><small>over ${big.H} months · ${esc(big.name)} ${esc(big.variant)}</small></div>
+ <div class="kpi"><span>Cash you keep</span><b>${lakh(g.down)}</b><small><span class="up">₹0</span> down on lease vs loan down payment</small></div>`:"";
+ {const mxL=Math.max(1,...ok.map(c=>Math.max(c.oemi,c.leff)))*1.1,p=best?best.leff/mxL:0;
+  document.getElementById("garc").setAttribute("stroke-dasharray",`${(p*100).toFixed(1)} 100`);
+  document.getElementById("needle").style.transform=`rotate(${-90+p*180}deg)`;
+  document.getElementById("gval").textContent=best?inr(best.leff):"";
+  document.getElementById("ticks").innerHTML=Array.from({length:11},(_,k)=>{const a=Math.PI*(1-k/10),x1=150+102*Math.cos(a),y1=160-102*Math.sin(a),x2=150+90*Math.cos(a),y2=160-90*Math.sin(a);return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--mute)" stroke-width="${k%5?1.5:3}"/>`}).join("");
+  document.getElementById("gcap").textContent=best?`${best.name} lease, on a dial to ${inr(mxL)} a month`:"Add a lease quote";}
+ document.getElementById("kick").textContent=best?(all?`Lease wins on all ${ok.length} cars`:`Lease wins on ${ok.filter(c=>c.save>0).length} of ${ok.length} cars`):"After tax, side by side";
+ document.getElementById("headline").innerHTML=best?`Drive the ${esc(best.name)} for <em>${inr(best.leff)}</em> a month.`:"Add a lease quote to compare.";
+ document.getElementById("sub").textContent=best?`That is the real cost after the income tax you save. A loan EMI on the same car is ${inr(best.oemi)}, plus ${lakh(best.oup)} upfront.`:"Every rupee, every car. Blue fields are inputs."}
+function verdict(R,g){const ok=R.filter(c=>c.complete),miss=R.filter(c=>!c.complete);
+ const vf=document.getElementById("vfigs"),vt=document.getElementById("vtext");
+ if(!ok.length){vf.innerHTML="";vt.innerHTML="<p>Enter at least one car's lease rental and fleet charges to get a verdict.</p>";return}
+ const byEff=ok.slice().sort((a,b)=>a.leff-b.leff),best=byEff[0],big=ok.slice().sort((a,b)=>b.save-a.save)[0];
+ const nm=c=>esc(c.name+" "+c.variant);
+ vf.innerHTML=`<div class="fig"><span>Cheapest lease after tax</span><b>${inr(best.leff)}/mo</b><span>${nm(best)}</span></div><div class="fig"><span>Its payslip take-home</span><b>${inr(best.lpay)}</b><span>today ${inr(g.net)}</span></div><div class="fig"><span>Biggest lease saving</span><b>${lakh(big.save)}</b><span>${nm(big)}</span></div><div class="fig"><span>Cash kept vs loan</span><b>${lakh(g.down)}</b><span>no down payment on lease</span></div>`;
+ const leaseWins=ok.filter(c=>c.save>0);
+ let h=`<h3>Overall</h3><p>${leaseWins.length===ok.length?`<b>Take the company lease.</b> It costs less than a loan on all ${ok.length} car${ok.length>1?"s":""} you entered`:`The lease is cheaper on ${leaseWins.length} of ${ok.length} cars`}, because the rental, fuel and servicing come out of pre-tax salary while a loan EMI is paid from post-tax money. The lowest monthly cost is the <b>${nm(best)}</b> at <b>${inr(best.leff)}</b> a month after tax, leaving a payslip of <b>${inr(best.lpay)}</b> (${inr(g.net)} today).</p>`;
+ h+=`<h3>Car by car</h3>`;
+ byEff.forEach((c,i)=>{const w=c.save>0;const flags=[];if(!c.chkVal)flags.push(`car value ${lakh(c.lval)} is above the ${c.H/12}-year cap of ${lakh(c.vcap)}`);if(!c.chkCap)flags.push(`deduction ${inr(c.lmon)} is above your limit of ${inr(g.cap)}`);if(!c.chkKm)flags.push(`projected ${FMT.num(c.kmproj)} km is above the ${FMT.num(c.kmlim)} km limit`);
+  h+=`<p><b>${i+1}. ${nm(c)}</b> <span class="pill ${w?"":"loanp"}">${w?"Lease":"Loan"} better by ${lakh(Math.abs(c.save))}</span>${flags.length?'<span class="pill warn">Check limits</span>':""}</p><ul>
+  <li>Lease: ${inr(c.lmon)} deducted, ${inr(c.dTax)} less tax, so it really costs <b>${inr(c.leff)}</b> a month for ${c.H} months; payslip <b>${inr(c.lpay)}</b>; upfront ${inr(c.lup)}; buyback ${inr(c.bbg)} incl. GST; total <b>${lakh(c.ltc)}</b>.</li>
+  <li>Loan: EMI <b>${inr(c.oemi)}</b> over ${c.oten} months after ${inr(c.odown)} down; plus ${inr(c.fuelM)} fuel and ${inr(c.orun)} insurance and servicing a month; ${inr(c.oleft)} left after car costs; total <b>${lakh(c.otc)}</b>.</li>
+  <li>Month to month you keep ${c.mdiff>=0?`${inr(c.mdiff)} more`:`${inr(-c.mdiff)} less`} with the lease, and the ${lakh(c.oup)} upfront stays in your savings.</li>
+  ${flags.length?`<li class="bad">Fix before applying: ${flags.join("; ")}.</li>`:""}</ul>`});
+ if(miss.length)h+=`<p>Not compared yet (no lease rental entered): ${miss.map(nm).join(", ")}. Add the rental and fleet charges from a lease quote.</p>`;
+ const sens=ok.map(c=>`${nm(c)} +${inr(c.bb*0.22)}`).join(", ");
+ h+=`<h3>Risks to weigh</h3><ul>
+ <li><b>Leaving the company early.</b> The lease can only end early on exit, transfer or band change, and then you pay the leasing company's pre-termination value plus GST and the unused insurance. A loan has no such penalty.</li>
+ <li><b>Buyback GST.</b> Calculated at ${g.bbgst}%. If the leasing company charges 40%, the buyback rises: ${sens}. The verdict does not change.</li>
+ <li><b>Kilometres.</b> At ${FMT.num(g.km)} km a month, check the projected km against each quote's limit; going over costs extra.</li>
+ <li><b>Unused fuel limit.</b> You claim about ${inr(best.fclaim*12)} of the ${inr(g.fm)} yearly limit; ask HR whether the unclaimed part is paid out as taxable salary.</li>
+ <li><b>EVs.</b> Only public charging bills are reimbursed, so home charging gets no tax benefit.</li>
+ <li><b>Tax rules.</b> Any change in tax or the car perk value is borne by you (policy 5.5).</li></ul>`;
+ vt.innerHTML=h}
+
+// ---------- export ----------
+function report(){const g=G();const R=S.c.map(c=>calc(c,g));const head=["Item",...R.map(c=>`${c.name} ${c.variant}`.trim())];
+ const tab=(rows)=>rows.filter(r=>r[2]!=="h").map(([k,l,t,f])=>[l.replace("₹",R$()),...R.map((c,i)=>{if(["i","t","f","g","n"].includes(t)){const v=S.c[i][k];return t==="i"?((["bbpct","eff","tank","cc","ten","oten","kmlim"].includes(k))?String(v):inr(n(v))):t==="g"?v+"%":String(v)}return val(c,k,t,f)})]);
+ return {g,R,head,secs:[["Cars",tab(CARS)],["Company car lease",tab(LEASE)],["Outright loan",tab(LOAN)],["Running cost",tab(RUN)],["Summary",tab(SUM)]]}}
+let dl=null;(async()=>{try{dl=await window.claude?.use?.("downloads")}catch(e){dl=null}})();
+const say=t=>document.getElementById("status").textContent=t;
+async function saveFile(name,data){if(!dl){try{dl=await window.claude?.use?.("downloads")}catch(e){}}
+ if(!dl){say("Download isn't available in this view. Open the artifact on claude.ai to download.");return}
+ try{await dl.save({filename:name,data});say("Saved "+name)}catch(e){say(e?.code==="declined"?"Download cancelled.":"Couldn't save the file ("+(e?.code||"error")+").")}}
+const loadJS=src=>new Promise((res,rej)=>{const s=document.createElement("script");s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)});
+async function doPDF(){say("Building PDF…");
+ try{if(!window.jspdf){await loadJS("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");await loadJS("https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js")}}catch(e){say("Couldn't load the PDF library. Check your connection and try again.");return}
+ PDFMODE=true;let rep;try{rep=report()}finally{PDFMODE=false}
+ const {jsPDF}=window.jspdf;const doc=new jsPDF({orientation:"landscape",unit:"pt",format:"a4"});const g=rep.g;
+ const txt=s=>s.replace(/₹/g,"Rs ").replace(/[^\x00-\x7F]/g,"");
+ doc.setFontSize(16);doc.text("Car lease vs loan - after-tax comparison",40,40);doc.setFontSize(9);doc.text("Generated "+new Date().toLocaleDateString("en-IN"),40,56);
+ const vt=document.getElementById("vtext").innerText;doc.setFontSize(9);const lines=doc.splitTextToSize(txt(document.getElementById("headline").textContent+"\n\n"+vt),760);
+ let y=74;for(const ln of lines){if(y>560){doc.addPage();y=40}doc.text(ln,40,y);y+=12}
+ PDFMODE=true;
+ const salary=[["Gross pay / month",inr(g.gross)],["Net take-home today",inr(g.net)],["Annual CTC",inr(g.ctcA)],["Tax regime",g.regime],["Payslip TDS",inr(g.tds)],["Max lease deduction",inr(g.cap)],["Fuel & maintenance limit / yr",inr(g.fm)],["Monthly km",FMT.num(g.km)],["Petrol / Diesel / CNG / EV",`${g.pPetrol} / ${g.pDiesel} / ${g.pCNG} / ${g.pEV}`],["Loan rate / down payment",`${g.rate}% / ${inr(g.down)}`],["Buyback GST",g.bbgst+"%"]];
+ PDFMODE=false;
+ doc.addPage();doc.setFontSize(12);doc.text("Salary and assumptions",40,40);
+ doc.autoTable({startY:50,head:[["Item","Value"]],body:salary,styles:{fontSize:8},headStyles:{fillColor:[0,70,60]},tableWidth:400});
+ for(const[title,body]of rep.secs){doc.addPage();doc.setFontSize(12);doc.text(title,40,40);
+  doc.autoTable({startY:50,head:[rep.head.map(txt)],body:body.map(r=>r.map(x=>txt(String(x)))),styles:{fontSize:7,cellPadding:3},headStyles:{fillColor:[0,70,60]},columnStyles:{0:{cellWidth:150}},horizontalPageBreak:true,horizontalPageBreakRepeat:0})}
+ await saveFile("Car lease vs loan.pdf",doc.output("arraybuffer"))}
+function doCSV(){const rep=report();const q=s=>`"${String(s).replace(/"/g,'""')}"`;const out=[];
+ for(const[t,b]of rep.secs){out.push(q(t.toUpperCase()));out.push(rep.head.map(q).join(","));b.forEach(r=>out.push(r.map(q).join(",")));out.push("")}
+ saveFile("Car lease vs loan.csv","\ufeff"+out.join("\n"))}
+
+document.addEventListener("input",e=>{const el=e.target;if(el.dataset.g){const k=el.dataset.g;S.g[k]=el.value;if(k==="band"&&BANDS[el.value]){const b=BANDS[el.value];Object.assign(S.g,{cap36:b.cap36,cap48:b.cap48,cap60:b.cap60,fm:b.fm});renderGlobals();say(`${b.name} limits applied.`)}else if(["cap36","cap48","cap60","fm"].includes(k)&&S.g.band!=="Custom"){const b=BANDS[S.g.band];if(b&&n(b[k])!==n(el.value)){S.g.band="Custom";const sb=document.getElementById("g_band");if(sb)sb.value="Custom"}}update()}else if(el.dataset.c){S.c[+el.dataset.c][el.dataset.k]=el.value;if(el.dataset.k==="fuel"){const c=S.c[+el.dataset.c],d={Petrol:[14,40],Diesel:[18,45],CNG:[25,12],EV:[7,45]}[el.value];c.eff=d[0];c.tank=d[1];if(el.value==="EV")c.cc=0;renderTables();say(`${(c.name+" "+c.variant).trim()} set to ${el.value}: mileage ${d[0]} km per ${G().unit[el.value]}, tank ${d[1]}. Adjust both in Fuel and range.`)}else if(el.dataset.k==="ten"){const c=S.c[+el.dataset.c];c.bbpct=n(el.value)<=36?23:21;c.oten=el.value;renderTables()}else update()}});
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.id==="add"){if(S.c.length<MAX){S.c.push(car({}));renderTables();say(`Car ${S.c.length} added. Fill its blue fields in Cars, Lease and Loan.`)}}
+ else if(b.id==="reset"){S={v:KEY_V,g:clone(DEF_G),c:DEF_C()};renderGlobals();renderTables();say("Reset to sample values.")}
+ else if(b.id==="pdf")doPDF();else if(b.id==="csv")doCSV();
+ else if(b.dataset.del!==undefined){S.c.splice(+b.dataset.del,1);renderTables()}});
+// motion: parallax, reveal, active nav
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const layers=[...document.querySelectorAll("[data-speed]")];let tick=false;
+const lines=[...document.querySelectorAll("[data-dx]")];
+function para(){const y=scrollY;if(y<innerHeight*1.6){layers.forEach(l=>l.style.transform=`translate3d(0,${y*+l.dataset.speed}px,0) skewX(-14deg)`);lines.forEach(l=>l.style.transform=`translate3d(${-y*+l.dataset.dx}px,0,0)`)}tick=false}
+if(!still){addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(para)}},{passive:true});para()}
+const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");rv.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll(".reveal").forEach(el=>still?el.classList.add("in"):rv.observe(el));
+const links=[...document.querySelectorAll("nav a")];
+const nv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
+document.querySelectorAll("section[id]").forEach(s=>nv.observe(s));
+const SKINS={rb:"Red Bull",rbulls:"Racing Bulls",haas:"Haas",audi:"Audi",merc:"Mercedes",ferrari:"Ferrari",alpine:"Alpine",williams:"Williams",cadillac:"Cadillac",mclaren:"McLaren",aston:"Aston Martin"};
+function skin(k){if(!SKINS[k])k="rb";document.documentElement.dataset.skin=k;S.skin=k;document.getElementById("skname").textContent=SKINS[k];document.getElementById("thDot").dataset.skin=k;document.querySelectorAll(".tht").forEach(b=>b.classList.toggle("on",b.dataset.skin===k));save()}
+const thP=document.getElementById("thPanel"),thB=document.getElementById("thBtn");
+const thOpen=o=>{thP.classList.toggle("open",o);thB.setAttribute("aria-expanded",o)};
+document.addEventListener("click",e=>{const t=e.target.closest(".tht");if(t){e.stopPropagation();skin(t.dataset.skin);thOpen(false);return}if(e.target.closest("#thBtn")){e.stopPropagation();thOpen(!thP.classList.contains("open"));return}if(thP.classList.contains("open")&&!e.target.closest("#thPanel"))thOpen(false)},true);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")thOpen(false)});
+const start=d=>{load(d&&Object.keys(d).length?d:null);renderGlobals();renderTables();skin(S.skin||"rb")};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??null);
+}
+</script>
+</body>
+</html>
